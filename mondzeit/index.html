@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Mondzeit – die App zum Zyklus- &amp; Mondkalender</title>
+<meta name="description" content="Die App zum Zyklus- und Mondkalender „Meine Mondzeit“. Deine Einträge werden nur auf deinem Handy gespeichert.">
+<script>
+  // Sobald die App in den Stores ist, hier die beiden Links eintragen.
+  // Dann leitet dieser QR-Code-Link automatisch weiter: iPhone/iPad -> App Store, Android -> Google Play.
+  var APP_STORE = "";
+  var GOOGLE_PLAY = "";
+  (function () {
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+    if (ios && APP_STORE) { location.replace(APP_STORE); return; }
+    if (/Android/i.test(ua) && GOOGLE_PLAY) { location.replace(GOOGLE_PLAY); return; }
+  })();
+</script>
+<style>
+  @font-face{font-family:"Cormorant";src:url("cormorant.ttf") format("truetype");font-display:swap}
+  :root{--night:#0f1a33;--night2:#0a1226;--gold:#d8b46a;--text:#eef1f7;--muted:#a9b3c7}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:radial-gradient(ellipse at 50% 0%,#1b2a4d 0%,var(--night) 45%,var(--night2) 100%);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6;min-height:100vh}
+  main{max-width:560px;margin:0 auto;padding:64px 24px 48px;text-align:center}
+  svg.moon{width:96px;height:96px;margin-bottom:18px}
+  h1{font-family:"Cormorant",Georgia,serif;font-weight:500;font-size:46px;line-height:1.1;margin:0 0 8px;color:var(--gold);letter-spacing:.01em}
+  .sub{font-family:"Cormorant",Georgia,serif;font-style:italic;font-size:21px;color:var(--text);margin:0 0 34px}
+  .soon{display:inline-block;border:1px solid rgba(216,180,106,.55);border-radius:999px;padding:8px 18px;color:var(--gold);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:30px}
+  p{margin:0 0 14px;color:var(--muted)}
+  .stores{display:none;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0 28px}
+  .stores a{display:inline-block;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:600}
+  ul{list-style:none;padding:0;margin:26px 0 0;text-align:left;display:inline-block}
+  li{margin:8px 0;color:var(--text)}
+  li::before{content:"☾";color:var(--gold);margin-right:10px}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M62 14a38 38 0 1 0 24 62A32 32 0 1 1 62 14z" fill="none" stroke="#d8b46a" stroke-width="2.2"/>
+  </svg>
+  <h1>Meine Mondzeit</h1>
+  <p class="sub">Die App zu deinem Zyklus- &amp; Mondkalender</p>
+
+  <div id="soon"><span class="soon">Bald verfügbar</span></div>
+  <div class="stores" id="stores">
+    <a id="ios" href="#">App Store</a>
+    <a id="android" href="#">Google Play</a>
+  </div>
+
+  <p>Schön, dass du hier bist. Die App zum Kalender ist gerade in Arbeit. Dieser Link bleibt gültig: Sobald sie fertig ist, führt er dich direkt in deinen App-Store.</p>
+  <ul>
+    <li>Mondphasen, Zyklustag und deine innere Jahreszeit</li>
+    <li>Tracker für Energie, Gefühl, Körper und Schlaf</li>
+    <li>Deine Einträge werden nur auf deinem Handy gespeichert – ohne Konto</li>
+  </ul>
+
+  <footer>
+    Ein Angebot von <a href="/">NGZ Legacy</a> · <a href="/#impressum">Impressum &amp; Datenschutz</a>
+  </footer>
+</main>
+<script>
+  // Auf dem Computer (oder ohne automatische Weiterleitung) beide Store-Knöpfe zeigen, sobald Links eingetragen sind.
+  if (APP_STORE || GOOGLE_PLAY) {
+    document.getElementById("soon").style.display = "none";
+    document.getElementById("stores").style.display = "flex";
+    var i = document.getElementById("ios"), a = document.getElementById("android");
+    if (APP_STORE) i.href = APP_STORE; else i.style.display = "none";
+    if (GOOGLE_PLAY) a.href = GOOGLE_PLAY; else a.style.display = "none";
+  }
+</script>
+</body>
+</html>
